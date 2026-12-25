@@ -1,4 +1,7 @@
 {
+  "enabledPlugins": {
+    "expo@anthropic-plugin-directory": true
+  },
   "permissions": {
     "allow": [
       "Bash(git status:*)",
