@@ -17,18 +17,11 @@
 
 ## Workflow
 
-One Architect session plans, and each active issue has one Issue session that builds, has the work reviewed and fixes it.
+Models, roles, approvals, testing and review rounds are in the owner's global guide (`~/.claude/CLAUDE.md`, copied to Codex and Antigravity). This file adds only what is specific to VibeCam:
 
-| Role | Where | Does | Must not |
-| --- | --- | --- | --- |
-| Architect | The root checkout on `main`. One long-lived session, with its context cleared between unrelated features. Runs on the most capable model available. | Turns an issue's acceptance checks into a plan in `specs/plans/`: files, names, signatures, exact copy, tests, device steps and the decisions for the owner. Commits the plan on the issue's feature branch and waits for the owner's approval. | Change application code or commit to `main`. |
-| Issue | Its own worktree, cut from the feature branch that holds the approved plan. One Sonnet session per active issue. | Implements the plan test first, runs the gates, has the Reviewer check the result, shows the owner the Reviewer's full report, applies the findings the owner approves and opens the PR. | Add scope, change the plan's decisions, shorten or filter the Reviewer's report, or merge. |
-| Reviewer | An Opus subagent inside the Issue session, started with a fresh context that has not seen the build. Read-only. | Reads the approved plan, the issue's acceptance checks, the actual diff and the code around it. Re-runs the gates that apply. Reports findings by severity with file, line, a failure scenario and evidence, and lists acceptance checks that have no verification. | Change code, post to GitHub, or merge. |
-
-- The owner approves the plan, decides which findings to fix, and merges.
+- A plan also lists its device steps.
+- The Reviewer lists acceptance checks that have no verification.
 - Record the Reviewer's full report in the PR description, with what was fixed and what was left.
-- A plan that proves wrong or ambiguous goes back to the Architect. Do not improvise around it.
-- If the Issue session cannot start an Opus subagent, it writes a handoff for a separate Opus review session and marks the independent review as pending. A review by the building session does not count.
 - A device pass is an issue of its own. It records evidence and opens a new issue for each failure. It does not fix anything.
 
 ## Branches and pull requests
@@ -36,12 +29,12 @@ One Architect session plans, and each active issue has one Issue session that bu
 - Name a branch `feature/issue-N-short-name`, `fix/issue-N-short-name` or `docs/short-name`. Where a tool requires its own branch namespace, keep that name and say in the PR which issue it serves.
 - Submit a pull request to protected `main` and reference the issue. Use `Part of #N` for a partial increment. Use `Closes #N` only when every acceptance check of that issue is verified, including any that need an iPhone.
 - The PR description records the commit, the environment, what was run with its observed result, what was not run, the Reviewer's full report, and which findings were fixed and which remain.
-- Keep the branch current with `main` and wait for `typecheck`, `ios-build` and `tests` before merging. Only the owner merges.
+- Keep the branch current with `main` and wait for `typecheck`, `ios-build` and `tests` before merging. Merge with squash, pinned to the reviewed head, under the global guide's merge conditions. Auto-merge is off in this repository, so merge once the checks are green.
 - Do not start an EAS build, submit to the App Store or deploy the backend from an agent session.
 
 ## Verification
 
-The [mobile workflow](.github/workflows/mobile-checks.yml) and the [backend workflow](.github/workflows/backend-tests.yml) are the full gate. Run the checks that apply from their directories.
+The [mobile workflow](.github/workflows/mobile-checks.yml) and the [backend workflow](.github/workflows/backend-tests.yml) are the full gate. While working, run only the tests for what you changed. Before the push, run each touched directory's checks once.
 
 | Directory | Checks |
 | --- | --- |
