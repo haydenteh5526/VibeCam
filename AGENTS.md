@@ -19,7 +19,7 @@
 
 Models, roles, approvals, testing and review rounds are in the owner's global guide (`~/.claude/CLAUDE.md`, copied to Codex and Antigravity). This file adds only what is specific to VibeCam:
 
-- A plan also lists its device steps.
+- Every issue needs a plan the owner has approved before its build starts, including routine work. The plan also lists the device steps.
 - The Reviewer lists acceptance checks that have no verification.
 - Record the Reviewer's full report in the PR description, with what was fixed and what was left.
 - A device pass is an issue of its own. It records evidence and opens a new issue for each failure. It does not fix anything.
